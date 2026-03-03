@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ankit Aman — Product Manager</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,300;0,400;0,700;0,900;1,300;1,700&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1a1814;
+    --paper: #f5f2ec;
+    --cream: #ede9e1;
+    --accent: #c8420a;
+    --muted: #7a7570;
+    --border: #ddd9d0;
+    --surface: #ffffff;
+    --tag-bg: #eceae4;
+    --green: #2d6a4f;
+    --blue: #1d4e89;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  body { background:var(--paper); color:var(--ink); font-family:'Inter',sans-serif; font-size:15px; line-height:1.7; overflow-x:hidden; }
+
+  /* NAV */
+  nav { position:fixed; top:0; left:0; right:0; z-index:100; display:flex; align-items:center; justify-content:space-between; padding:1rem 3.5rem; background:rgba(245,242,236,0.93); backdrop-filter:blur(12px); border-bottom:1px solid var(--border); }
+  .nav-name { font-family:'Fraunces',serif; font-size:1.05rem; font-weight:700; color:var(--ink); }
+  .nav-name span { color:var(--accent); }
+  .nav-links { display:flex; gap:2rem; list-style:none; }
+  .nav-links a { font-size:0.75rem; font-weight:500; color:var(--muted); text-decoration:none; letter-spacing:0.07em; text-transform:uppercase; transition:color 0.2s; }
+  .nav-links a:hover { color:var(--accent); }
+
+  /* HERO */
+  .hero { min-height:100vh; display:grid; grid-template-columns:1fr 1fr; padding-top:4rem; }
+  .hero-left { background:var(--ink); padding:5.5rem 3.5rem; display:flex; flex-direction:column; justify-content:center; position:relative; overflow:hidden; }
+  .hero-left::before { content:''; position:absolute; top:-100px; right:-100px; width:320px; height:320px; border-radius:50%; background:rgba(200,66,10,0.1); pointer-events:none; }
+  .hero-eyebrow { font-family:'JetBrains Mono',monospace; font-size:0.68rem; color:var(--accent); letter-spacing:0.2em; text-transform:uppercase; margin-bottom:1.5rem; display:flex; align-items:center; gap:0.75rem; }
+  .hero-eyebrow::before { content:''; display:block; width:24px; height:1px; background:var(--accent); }
+  .hero-name { font-family:'Fraunces',serif; font-size:clamp(3rem,5.5vw,5.5rem); font-weight:900; line-height:0.95; color:#f5f2ec; letter-spacing:-0.03em; margin-bottom:0.4rem; }
+  .hero-name em { font-style:italic; font-weight:300; color:var(--accent); }
+  .hero-title { font-family:'JetBrains Mono',monospace; font-size:0.73rem; color:#888480; letter-spacing:0.12em; text-transform:uppercase; margin-bottom:2.5rem; }
+  .hero-desc { font-size:0.97rem; color:#c0bdb5; line-height:1.8; max-width:420px; margin-bottom:2.5rem; }
+  .hero-stats { display:grid; grid-template-columns:repeat(3,1fr); gap:0.5rem; }
+  .hero-stat { background:rgba(255,255,255,0.05); border:1px solid rgba(255,255,255,0.07); padding:0.9rem 1rem; border-radius:0.375rem; }
+  .hero-stat-val { font-family:'Fraunces',serif; font-size:1.75rem; font-weight:700; color:var(--accent); line-height:1; margin-bottom:0.2rem; }
+  .hero-stat-label { font-size:0.65rem; color:#807d78; text-transform:uppercase; letter-spacing:0.08em; line-height:1.3; }
+
+  .hero-right { background:var(--cream); padding:5.5rem 3.5rem; display:flex; flex-direction:column; justify-content:center; }
+  .hr-label { font-family:'JetBrains Mono',monospace; font-size:0.65rem; color:var(--muted); text-transform:uppercase; letter-spacing:0.15em; margin-bottom:1.1rem; }
+  .skills-list { display:flex; flex-wrap:wrap; gap:0.45rem; margin-bottom:2.25rem; }
+  .skill-chip { font-size:0.76rem; padding:0.3rem 0.8rem; background:var(--surface); border:1px solid var(--border); border-radius:2rem; color:var(--ink); font-weight:500; transition:all 0.2s; }
+  .skill-chip:hover { background:var(--accent); color:#fff; border-color:var(--accent); }
+  .skill-chip.core { background:var(--ink); color:var(--paper); border-color:var(--ink); }
+  .roles-row { display:flex; flex-wrap:wrap; gap:0.45rem; margin-bottom:2.25rem; }
+  .role-pill { font-size:0.76rem; font-weight:500; padding:0.35rem 0.9rem; border-radius:2rem; border:1.5px solid var(--accent); color:var(--accent); }
+  .cta-row { display:flex; gap:0.75rem; flex-wrap:wrap; }
+  .btn-solid { background:var(--accent); color:#fff; padding:0.72rem 1.6rem; border-radius:0.3rem; font-weight:600; font-size:0.84rem; text-decoration:none; transition:background 0.2s,transform 0.2s; }
+  .btn-solid:hover { background:#a83508; transform:translateY(-2px); }
+  .btn-outline { border:1.5px solid var(--ink); color:var(--ink); padding:0.72rem 1.6rem; border-radius:0.3rem; font-weight:500; font-size:0.84rem; text-decoration:none; transition:all 0.2s; }
+  .btn-outline:hover { background:var(--ink); color:var(--paper); }
+
+  /* SECTIONS */
+  .section { padding:5rem 3.5rem; }
+  .section-alt { background:var(--cream); }
+  .section-dark { background:var(--ink); color:var(--paper); }
+  .sec-eye { font-family:'JetBrains Mono',monospace; font-size:0.65rem; color:var(--accent); text-transform:uppercase; letter-spacing:0.18em; margin-bottom:0.45rem; display:flex; align-items:center; gap:0.55rem; }
+  .sec-eye::before { content:''; display:inline-block; width:18px; height:1px; background:var(--accent); }
+  .sec-title { font-family:'Fraunces',serif; font-size:clamp(1.75rem,3vw,2.6rem); font-weight:700; line-height:1.1; letter-spacing:-0.02em; margin-bottom:0.5rem; }
+  .sec-sub { font-size:0.92rem; color:var(--muted); max-width:480px; }
+  .section-dark .sec-sub { color:#888480; }
+  .section-dark .sec-title { color:var(--paper); }
+  .sec-header { margin-bottom:2.75rem; }
+
+  /* EXPERIENCE */
+  .exp-grid { display:flex; flex-direction:column; }
+  .exp-item { display:grid; grid-template-columns:210px 1fr; border-top:1px solid var(--border); padding:2.5rem 0; }
+  .exp-item:last-child { border-bottom:1px solid var(--border); }
+  .exp-meta { padding-right:2.5rem; }
+  .exp-co { font-family:'Fraunces',serif; font-size:1.05rem; font-weight:700; color:var(--accent); margin-bottom:0.15rem; }
+  .exp-role-label { font-size:0.84rem; font-weight:600; color:var(--ink); margin-bottom:0.25rem; }
+  .exp-period { font-family:'JetBrains Mono',monospace; font-size:0.65rem; color:var(--muted); }
+  .exp-context { font-size:0.74rem; color:var(--muted); margin-top:0.65rem; line-height:1.5; padding-left:0.6rem; border-left:2px solid var(--border); }
+  .exp-summary { font-size:0.93rem; color:var(--muted); margin-bottom:1.4rem; line-height:1.75; }
+  .exp-bullets { display:flex; flex-direction:column; gap:0.6rem; }
+  .ebullet { display:grid; grid-template-columns:1.1rem 1fr; gap:0.55rem; font-size:0.88rem; color:#3a3830; line-height:1.65; }
+  .earrow { color:var(--accent); font-family:'JetBrains Mono',monospace; font-size:0.78rem; }
+  .ebullet strong { color:var(--ink); font-weight:600; }
+
+  /* PRODUCTS */
+  .prod-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(350px,1fr)); gap:1.4rem; }
+  .pcard { background:var(--surface); border:1px solid var(--border); border-radius:0.6rem; overflow:hidden; transition:box-shadow 0.25s,transform 0.25s; }
+  .pcard:hover { box-shadow:0 10px 36px rgba(0,0,0,0.09); transform:translateY(-3px); }
+  .pcard-top { padding:1.5rem 1.5rem 1.1rem; border-bottom:1px solid var(--border); display:flex; justify-content:space-between; align-items:flex-start; gap:1rem; }
+  .pcard-name { font-family:'Fraunces',serif; font-size:1.15rem; font-weight:700; margin-bottom:0.1rem; letter-spacing:-0.01em; }
+  .pcard-type { font-size:0.73rem; color:var(--muted); font-weight:500; }
+  .pbadge { font-family:'JetBrains Mono',monospace; font-size:0.6rem; font-weight:500; padding:0.22rem 0.6rem; border-radius:2rem; text-transform:uppercase; letter-spacing:0.07em; white-space:nowrap; flex-shrink:0; }
+  .b-edtech { background:#e8f4f0; color:var(--green); }
+  .b-fintech { background:#e8eef5; color:var(--blue); }
+  .b-ai { background:#fdf0eb; color:var(--accent); }
+  .pcard-body { padding:1.3rem 1.5rem; }
+  .pcard-summary { font-size:0.86rem; color:#5a5650; line-height:1.7; margin-bottom:1.1rem; }
+  .impact-strip { display:flex; gap:1.2rem; flex-wrap:wrap; background:#faf8f4; border-radius:0.375rem; padding:0.8rem 0.9rem; margin-bottom:1.1rem; }
+  .istat { display:flex; flex-direction:column; }
+  .istat-val { font-family:'Fraunces',serif; font-size:1.4rem; font-weight:700; line-height:1; color:var(--accent); }
+  .istat-lbl { font-size:0.64rem; color:var(--muted); text-transform:uppercase; letter-spacing:0.06em; margin-top:0.12rem; }
+  .feat-list { display:flex; flex-direction:column; gap:0.4rem; margin-bottom:1.1rem; }
+  .feat-item { display:grid; grid-template-columns:0.85rem 1fr; gap:0.45rem; font-size:0.83rem; color:#4a4840; line-height:1.55; }
+  .fdot { color:var(--accent); font-weight:700; }
+  .spanel { background:#faf8f4; border-radius:0.375rem; padding:0.9rem 1rem; margin-bottom:0.7rem; }
+  .spanel:last-of-type { margin-bottom:1.1rem; }
+  .spanel-lbl { font-family:'JetBrains Mono',monospace; font-size:0.63rem; font-weight:500; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:0.35rem; }
+  .spanel-txt { font-size:0.83rem; color:#5a5650; line-height:1.65; }
+  .ptags { display:flex; flex-wrap:wrap; gap:0.35rem; }
+  .ptag { font-size:0.68rem; font-family:'JetBrains Mono',monospace; padding:0.18rem 0.5rem; border-radius:0.2rem; background:var(--tag-bg); color:var(--muted); border:1px solid var(--border); }
+
+  /* ANALYTICS */
+  .analytics-grid { display:grid; grid-template-columns:1fr 1fr; gap:3rem; align-items:start; }
+  .an-title { font-family:'Fraunces',serif; font-size:clamp(1.5rem,2.8vw,2.2rem); font-weight:700; line-height:1.2; color:var(--paper); margin-bottom:1rem; }
+  .an-title em { font-style:italic; font-weight:300; color:var(--accent); }
+  .an-desc { font-size:0.91rem; color:#b0ada8; line-height:1.8; margin-bottom:1.4rem; }
+  .tool-row { display:flex; flex-wrap:wrap; gap:0.45rem; }
+  .ttag { font-family:'JetBrains Mono',monospace; font-size:0.68rem; padding:0.28rem 0.7rem; border:1px solid rgba(255,255,255,0.14); border-radius:2rem; color:#b0ada8; background:rgba(255,255,255,0.04); }
+  .an-cards { display:flex; flex-direction:column; gap:0.75rem; }
+  .an-card { background:rgba(255,255,255,0.05); border:1px solid rgba(255,255,255,0.09); border-radius:0.5rem; padding:1.1rem 1.2rem; }
+  .an-card-title { font-weight:600; font-size:0.86rem; color:var(--paper); margin-bottom:0.3rem; }
+  .an-card-desc { font-size:0.81rem; color:#8a8780; line-height:1.55; }
+
+  /* AWARDS */
+  .awards-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(240px,1fr)); gap:1.1rem; }
+  .award-card { background:var(--surface); border:1px solid var(--border); border-radius:0.55rem; padding:1.5rem; transition:border-color 0.2s; }
+  .award-card:hover { border-color:var(--accent); }
+  .aw-icon { font-size:1.5rem; margin-bottom:0.75rem; }
+  .aw-title { font-weight:600; font-size:0.93rem; margin-bottom:0.3rem; color:var(--ink); }
+  .aw-desc { font-size:0.8rem; color:var(--muted); line-height:1.55; }
+
+  /* CONTACT */
+  .contact-grid { display:grid; grid-template-columns:1fr 1fr; gap:4rem; align-items:start; }
+  .contact-headline { font-family:'Fraunces',serif; font-size:clamp(1.6rem,3vw,2.4rem); font-weight:700; line-height:1.2; letter-spacing:-0.02em; margin-bottom:1rem; }
+  .contact-headline em { font-style:italic; font-weight:300; color:var(--accent); }
+  .contact-desc { font-size:0.91rem; color:var(--muted); line-height:1.8; margin-bottom:1.5rem; }
+  .contact-items { display:flex; flex-direction:column; gap:0.85rem; }
+  .citem { display:flex; align-items:center; gap:0.9rem; padding:1rem 1.2rem; background:var(--surface); border:1px solid var(--border); border-radius:0.45rem; text-decoration:none; color:var(--ink); transition:border-color 0.2s,box-shadow 0.2s; }
+  .citem:hover { border-color:var(--accent); box-shadow:0 4px 16px rgba(200,66,10,0.08); }
+  .citem-icon { font-size:1.15rem; flex-shrink:0; }
+  .citem-lbl { font-size:0.67rem; font-weight:500; color:var(--muted); text-transform:uppercase; letter-spacing:0.08em; }
+  .citem-val { font-size:0.9rem; font-weight:500; color:var(--ink); }
+
+  /* FOOTER */
+  footer { text-align:center; padding:1.5rem 3.5rem; border-top:1px solid var(--border); font-family:'JetBrains Mono',monospace; font-size:0.7rem; color:var(--muted); }
+
+  @media(max-width:900px) {
+    .hero { grid-template-columns:1fr; }
+    .hero-left,.hero-right { padding:4rem 1.5rem; }
+    .exp-item { grid-template-columns:1fr; }
+    .exp-meta { padding-right:0; margin-bottom:1.1rem; }
+    .analytics-grid,.contact-grid { grid-template-columns:1fr; }
+    .section { padding:3.5rem 1.5rem; }
+    nav { padding:1rem 1.5rem; }
+    .nav-links { display:none; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-name">Ankit <span>Aman</span></div>
+  <ul class="nav-links">
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#products">Products</a></li>
+    <li><a href="#analytics">Analytics</a></li>
+    <li><a href="#achievements">Awards</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="about">
+  <div class="hero-left">
+    <div class="hero-eyebrow">Product Manager · 8+ Years</div>
+    <h1 class="hero-name">Ankit<br><em>Aman</em></h1>
+    <p class="hero-title">EdTech · FinTech · AI-Powered Products</p>
+    <p class="hero-desc">I build digital products that solve real problems — from first idea to launch and beyond. My work spans India's leading EdTech platform, housing finance apps for underserved communities, and AI features that measurably change how people work.</p>
+    <div class="hero-stats">
+      <div class="hero-stat">
+        <div class="hero-stat-val">8+</div>
+        <div class="hero-stat-label">Years Experience</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-val">220K+</div>
+        <div class="hero-stat-label">Users Served</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-val">8+</div>
+        <div class="hero-stat-label">Products Shipped</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <div class="hr-label">Core Skills</div>
+    <div class="skills-list">
+      <span class="skill-chip core">Product Strategy</span>
+      <span class="skill-chip core">AI / GenAI</span>
+      <span class="skill-chip core">0-to-1 Builds</span>
+      <span class="skill-chip">Agile / Scrum</span>
+      <span class="skill-chip">Roadmap Planning</span>
+      <span class="skill-chip">User Research</span>
+      <span class="skill-chip">Data Analytics</span>
+      <span class="skill-chip">Stakeholder Mgmt</span>
+      <span class="skill-chip">Go-to-Market</span>
+      <span class="skill-chip">Wireframing</span>
+      <span class="skill-chip">CleverTap</span>
+      <span class="skill-chip">AWS QuickSight</span>
+      <span class="skill-chip">MySQL</span>
+      <span class="skill-chip">Jira</span>
+      <span class="skill-chip">OpenAI / Prompting</span>
+      <span class="skill-chip">PRD / BRD Writing</span>
+    </div>
+    <div class="hr-label">Open To</div>
+    <div class="roles-row">
+      <span class="role-pill">Product Manager</span>
+      <span class="role-pill">Product Owner</span>
+      <span class="role-pill">Senior PM</span>
+      <span class="role-pill">Head of Product</span>
+      <span class="role-pill">Relevant Product Leadership Roles</span>
+    </div>
+    <div class="cta-row">
+      <a href="#products" class="btn-solid">View My Work</a>
+      <a href="#contact" class="btn-outline">Get in Touch</a>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section class="section" id="experience">
+  <div class="sec-header">
+    <div class="sec-eye">Career</div>
+    <h2 class="sec-title">Work Experience</h2>
+    <p class="sec-sub">Two companies, eight products, and a lot of problems turned into working software.</p>
+  </div>
+
+  <div class="exp-grid">
+    <div class="exp-item">
+      <div class="exp-meta">
+        <div class="exp-co">Lighthouse Learning</div>
+        <div class="exp-role-label">Product Manager</div>
+        <div class="exp-period">May 2021 — Present</div>
+        <div class="exp-context">India's leading Early Childhood &amp; K-12 education group. Backed by KKR, operating 2,000+ preschools and 60+ K-12 schools across India and beyond. Brands: EuroSchool, EuroKids, Kangaroo Kids, BHIS, Heritage Schools. Revenue ₹881 Cr (FY25).</div>
+      </div>
+      <div>
+        <p class="exp-summary">I own end-to-end product for a multi-brand Learning Management System — serving 220,000+ users daily across Pre-K and K-12 platforms.</p>
+        <div class="exp-bullets">
+          <div class="ebullet"><span class="earrow">→</span><span>Deployed a <strong>GenAI support chatbot</strong> — analysed historical ticket data to cut daily support tickets by <strong>45%</strong> and auto-resolve 50–60% of routine queries.</span></div>
+          <div class="ebullet"><span class="earrow">→</span><span>Integrated <strong>AI content generation (OpenAI)</strong> for the content team, producing age-appropriate materials at scale — boosting platform engagement by <strong>7%</strong>.</span></div>
+          <div class="ebullet"><span class="earrow">→</span><span>Designed an <strong>AI-enabled PTM scheduler</strong> — teachers set availability, parents book slots, sessions are auto-transcribed and analysed for school-level insights.</span></div>
+          <div class="ebullet"><span class="earrow">→</span><span>Delivered the full <strong>LMS</strong> covering online classes, assessments, AI tutoring, parent communication, and online fee payments.</span></div>
+          <div class="ebullet"><span class="earrow">→</span><span>Owned end-to-end delivery of the <strong>Content Management System</strong> for content creation, curriculum tagging, and learning outcome mapping across all brands.</span></div>
+          <div class="ebullet"><span class="earrow">→</span><span>Designed and deployed <strong>business KPI dashboards</strong> on AWS QuickSight, CleverTap, and Sprinkle — used daily by leadership and business managers for real-time performance tracking.</span></div>
+          <div class="ebullet"><span class="earrow">→</span><span>Won <strong>1st place at GenAI Hackathons</strong> in both 2024 and 2025.</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="exp-item">
+      <div class="exp-meta">
+        <div class="exp-co">Aavas Financiers</div>
+        <div class="exp-role-label">Business Analyst / Product Owner</div>
+        <div class="exp-period">Jan 2018 — Apr 2021</div>
+        <div class="exp-context">BSE/NSE-listed housing finance company for low- and middle-income families in semi-urban and rural India — customers often excluded by mainstream banks. 400+ branches across India.</div>
+      </div>
+      <div>
+        <p class="exp-summary">I led the digital transformation of housing finance operations — building four products that moved the entire loan lifecycle from paper-heavy manual processes to fast digital experiences.</p>
+        <div class="exp-bullets">
+          <div class="ebullet"><span class="earrow">→</span><span>Launched the <strong>Aavas Partner Referral App</strong> (B2B2C) — contributing <strong>25% of total digital leads within 6 months</strong> across 370+ branches.</span></div>
+          <div class="ebullet"><span class="earrow">→</span><span>Shipped the <strong>Nirman Field Sales App</strong> — real-time lead creation and visit logging on mobile with live manager dashboards.</span></div>
+          <div class="ebullet"><span class="earrow">→</span><span>Delivered the <strong>Aavas Customer App</strong> for self-service loan management, EMI payments, and end-to-end application tracking.</span></div>
+          <div class="ebullet"><span class="earrow">→</span><span>Led the <strong>Omifin LOS &amp; LMS implementation</strong> — optimising the Lead-to-Loan journey across five teams, reducing delays and manual handoffs.</span></div>
+          <div class="ebullet"><span class="earrow">→</span><span>Owned full product delivery — BRDs, FSDs, user stories, UAT, and go-live — working across business, sales, compliance, and tech teams.</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUCTS -->
+<section class="section section-alt" id="products">
+  <div class="sec-header">
+    <div class="sec-eye">Portfolio</div>
+    <h2 class="sec-title">Products &amp; Projects</h2>
+    <p class="sec-sub">The full story behind what I've built — problem, solution, and measurable outcome.</p>
+  </div>
+
+  <div class="prod-grid">
+
+    <div class="pcard">
+      <div class="pcard-top">
+        <div><div class="pcard-name">Learning Management System</div><div class="pcard-type">B2C Platform · Pre-K to K-12 · Multi-brand</div></div>
+        <span class="pbadge b-edtech">EdTech</span>
+      </div>
+      <div class="pcard-body">
+        <p class="pcard-summary">A full school ecosystem built to make teaching easier, learning more effective, and parenting more connected. White-labelled for EuroSchool, EuroKids, BHIS, Kangaroo Kids, and Heritage Schools across two separate age-group platforms.</p>
+        <div class="impact-strip">
+          <div class="istat"><span class="istat-val">220K+</span><span class="istat-lbl">Users / Year</span></div>
+          <div class="istat"><span class="istat-val">5+</span><span class="istat-lbl">School Brands</span></div>
+          <div class="istat"><span class="istat-val">2</span><span class="istat-lbl">Platforms</span></div>
+        </div>
+        <div class="feat-list">
+          <div class="feat-item"><span class="fdot">·</span><span><strong>Online Classes</strong> — Teachers conduct live sessions and deliver digital content to students</span></div>
+          <div class="feat-item"><span class="fdot">·</span><span><strong>Assignments &amp; Assessments</strong> — Create or pick from the content library; tracks progress to mastery</span></div>
+          <div class="feat-item"><span class="fdot">·</span><span><strong>AI-assisted Tutoring</strong> — Personalised practice and help based on each student's learning progress</span></div>
+          <div class="feat-item"><span class="fdot">·</span><span><strong>Parent Dashboard</strong> — Real-time visibility into the child's learning, assessments, and performance</span></div>
+          <div class="feat-item"><span class="fdot">·</span><span><strong>School–Parent Communication</strong> — Notices, updates, activity photos — replacing fragmented WhatsApp threads</span></div>
+          <div class="feat-item"><span class="fdot">·</span><span><strong>Online Fee Payments</strong> — Parents pay school fees digitally through the platform</span></div>
+        </div>
+        <div class="ptags"><span class="ptag">Live Classes</span><span class="ptag">AI Tutoring</span><span class="ptag">Fee Payments</span><span class="ptag">Parent Comms</span><span class="ptag">White-label</span></div>
+      </div>
+    </div>
+
+    <div class="pcard">
+      <div class="pcard-top">
+        <div><div class="pcard-name">Content Management System</div><div class="pcard-type">Internal Platform · Content &amp; Curriculum</div></div>
+        <span class="pbadge b-edtech">EdTech</span>
+      </div>
+      <div class="pcard-body">
+        <p class="pcard-summary">A platform for content curators to create, tag, and map learning materials to curriculum outcomes — solving the content team's bandwidth and organisation challenges at scale.</p>
+        <div class="impact-strip">
+          <div class="istat"><span class="istat-val">↑ 7%</span><span class="istat-lbl">Engagement Lift</span></div>
+          <div class="istat"><span class="istat-val">AI</span><span class="istat-lbl">Content at Scale</span></div>
+        </div>
+        <div class="feat-list">
+          <div class="feat-item"><span class="fdot">·</span><span>Create digital enrichment books, worksheets, video quizzes, and other age-appropriate content formats</span></div>
+          <div class="feat-item"><span class="fdot">·</span><span>Tag content by subject, grade, topic, and specific learning outcomes</span></div>
+          <div class="feat-item"><span class="fdot">·</span><span>Map every piece of content to curriculum learning outcomes — so the system tracks student mastery</span></div>
+          <div class="feat-item"><span class="fdot">·</span><span><strong>AI-powered generation</strong> using OpenAI — creates new content at scale, addressing team bandwidth</span></div>
+          <div class="feat-item"><span class="fdot">·</span><span>Track learning outcome coverage across grades and brands in real time</span></div>
+        </div>
+        <div class="ptags"><span class="ptag">Content Creation</span><span class="ptag">Outcome Mapping</span><span class="ptag">AI Generation</span><span class="ptag">Tagging</span></div>
+      </div>
+    </div>
+
+    <div class="pcard">
+      <div class="pcard-top">
+        <div><div class="pcard-name">AI-Powered Features</div><div class="pcard-type">GenAI Initiatives · Lighthouse Learning</div></div>
+        <span class="pbadge b-ai">AI / GenAI</span>
+      </div>
+      <div class="pcard-body">
+        <p class="pcard-summary">Two AI features I built into the LMS platform — one to reduce operational load, the other to improve parent-teacher connection and school-level insight.</p>
+        <div class="spanel">
+          <div class="spanel-lbl" style="color:#7c6ff7;">Support Chatbot</div>
+          <div class="spanel-txt">Analysed a full year of historical support tickets to identify patterns, then built a GenAI bot that handles common queries automatically — cutting daily tickets by <strong>45%</strong> and resolving 50–60% of routine issues without human involvement.</div>
+        </div>
+        <div class="spanel">
+          <div class="spanel-lbl" style="color:#1d9aa8;">PTM Scheduler with AI Insights</div>
+          <div class="spanel-txt">Teachers share availability, parents book slots, and meetings happen inside the LMS. Sessions are recorded (with consent), auto-transcribed, and analysed by AI to surface actionable insights for teachers, grade heads, and school leadership.</div>
+        </div>
+        <div class="ptags"><span class="ptag">OpenAI</span><span class="ptag">Ticket Analysis</span><span class="ptag">AI Transcription</span><span class="ptag">Scheduling</span><span class="ptag">Leadership Insights</span></div>
+      </div>
+    </div>
+
+    <div class="pcard">
+      <div class="pcard-top">
+        <div><div class="pcard-name">Aavas Partner Referral App</div><div class="pcard-type">B2B2C Mobile App · Lead Generation</div></div>
+        <span class="pbadge b-fintech">FinTech</span>
+      </div>
+      <div class="pcard-body">
+        <p class="pcard-summary">Partners submitted housing loan leads manually — no tracking, no transparency, low motivation. Led the design and launch of a mobile platform where partners onboard with digital KYC, refer customers in a few taps, track progress in real time, and receive automatic commission payouts on disbursement.</p>
+        <div class="impact-strip">
+          <div class="istat"><span class="istat-val">25%</span><span class="istat-lbl">Digital Leads in 6 Months</span></div>
+          <div class="istat"><span class="istat-val">370+</span><span class="istat-lbl">Branches Covered</span></div>
+        </div>
+        <div class="ptags"><span class="ptag">Digital KYC</span><span class="ptag">Real-time Tracking</span><span class="ptag">Auto Payouts</span><span class="ptag">B2B2C</span></div>
+      </div>
+    </div>
+
+    <div class="pcard">
+      <div class="pcard-top">
+        <div><div class="pcard-name">Nirman Field Sales App</div><div class="pcard-type">Internal Mobile App · Field Productivity</div></div>
+        <span class="pbadge b-fintech">FinTech</span>
+      </div>
+      <div class="pcard-body">
+        <p class="pcard-summary">Field officers logged visits in notebooks and lost all customer data when someone resigned. Nirman fixed this — officers capture visits on the spot, create leads from the field, and set follow-up reminders. Managers get real-time dashboards on ground-level activity. All data centralised.</p>
+        <div class="impact-strip">
+          <div class="istat"><span class="istat-val">↑</span><span class="istat-lbl">Field Productivity</span></div>
+          <div class="istat"><span class="istat-val">Zero</span><span class="istat-lbl">Data Loss on Attrition</span></div>
+        </div>
+        <div class="ptags"><span class="ptag">Geo-tracking</span><span class="ptag">Lead Management</span><span class="ptag">Manager Dashboards</span></div>
+      </div>
+    </div>
+
+    <div class="pcard">
+      <div class="pcard-top">
+        <div><div class="pcard-name">Aavas Customer App</div><div class="pcard-type">B2C Mobile App · Self-Service &amp; Acquisition</div></div>
+        <span class="pbadge b-fintech">FinTech</span>
+      </div>
+      <div class="pcard-body">
+        <p class="pcard-summary">Customers had to visit branches for everything. Shipped a unified app for existing customers to manage loans, pay EMIs, and raise service requests digitally — and for new customers to apply and track their application end-to-end without visiting a branch.</p>
+        <div class="impact-strip">
+          <div class="istat"><span class="istat-val">↓</span><span class="istat-lbl">Branch Dependency</span></div>
+          <div class="istat"><span class="istat-val">↑</span><span class="istat-lbl">Digital Self-Service</span></div>
+        </div>
+        <div class="ptags"><span class="ptag">EMI Payments</span><span class="ptag">Self-Service</span><span class="ptag">Loan Tracking</span><span class="ptag">Referrals</span></div>
+      </div>
+    </div>
+
+    <div class="pcard">
+      <div class="pcard-top">
+        <div><div class="pcard-name">Omifin LOS &amp; LMS Platform</div><div class="pcard-type">Core Lending Platform · Workflow Optimisation</div></div>
+        <span class="pbadge b-fintech">FinTech</span>
+      </div>
+      <div class="pcard-body">
+        <p class="pcard-summary">The Lead-to-Loan process had manual steps, bottlenecks, and disconnected systems. I mapped workflows across five teams and worked with engineering to digitise the biggest pain points — field valuations, CRM-LOS integration, KYC flows, and real-time lead creation from the field.</p>
+        <div class="impact-strip">
+          <div class="istat"><span class="istat-val">↓</span><span class="istat-lbl">Loan TAT</span></div>
+          <div class="istat"><span class="istat-val">5</span><span class="istat-lbl">Teams Impacted</span></div>
+        </div>
+        <div class="ptags"><span class="ptag">Process Digitisation</span><span class="ptag">CRM Integration</span><span class="ptag">KYC Flows</span><span class="ptag">Field Valuation</span></div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ANALYTICS -->
+<section class="section section-dark" id="analytics">
+  <div class="analytics-grid">
+    <div>
+      <div class="sec-eye">Data &amp; Insights</div>
+      <h2 class="an-title">Building Dashboards<br>That Drive <em>Decisions</em></h2>
+      <p class="an-desc">Beyond building products, I've invested in making sure the right people have the right data at the right time. I've designed and built multiple analytics dashboards used daily by business managers, field teams, and leadership — turning raw data into clear business signals.</p>
+      <div class="tool-row">
+        <span class="ttag">AWS QuickSight</span>
+        <span class="ttag">CleverTap</span>
+        <span class="ttag">MySQL</span>
+        <span class="ttag">Sprinkle</span>
+      </div>
+    </div>
+    <div class="an-cards">
+      <div class="an-card">
+        <div class="an-card-title">Business KPI Dashboard — AWS QuickSight</div>
+        <div class="an-card-desc">Designed and deployed a real-time executive dashboard tracking key business metrics across student enrolment, engagement, and operational performance. Business managers and leadership check it daily to monitor progress and spot issues early.</div>
+      </div>
+      <div class="an-card">
+        <div class="an-card-title">Product Analytics — CleverTap</div>
+        <div class="an-card-desc">Set up CleverTap to track product success metrics — funnels, engagement trends, feature adoption — used to make data-driven product decisions across the LMS platform.</div>
+      </div>
+      <div class="an-card">
+        <div class="an-card-title">Operational Reports — MySQL &amp; Sprinkle</div>
+        <div class="an-card-desc">Write MySQL queries for custom operational reports across stakeholders. Shipped Sprinkle dashboards giving field and operational teams visibility into their day-to-day data and performance.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- AWARDS -->
+<section class="section" id="achievements">
+  <div class="sec-header">
+    <div class="sec-eye">Recognition</div>
+    <h2 class="sec-title">Awards &amp; Standout Moments</h2>
+    <p class="sec-sub">A few highlights from the journey so far.</p>
+  </div>
+  <div class="awards-grid">
+    <div class="award-card">
+      <div class="aw-icon">🏆</div>
+      <div class="aw-title">Employee of the Year — 2022</div>
+      <div class="aw-desc">Awarded at Lighthouse Learning for outstanding contributions and consistent delivery across product and team impact.</div>
+    </div>
+    <div class="award-card">
+      <div class="aw-icon">🤖</div>
+      <div class="aw-title">1st Place — GenAI Hackathon 2024</div>
+      <div class="aw-desc">Designed and presented an AI-driven solution that took top honours among all competing teams.</div>
+    </div>
+    <div class="award-card">
+      <div class="aw-icon">🥇</div>
+      <div class="aw-title">1st Place — GenAI Hackathon 2025</div>
+      <div class="aw-desc">Repeated the win a year later — confirming consistent, hands-on AI innovation skills.</div>
+    </div>
+    <div class="award-card">
+      <div class="aw-icon">📜</div>
+      <div class="aw-title">Product Manager Certification</div>
+      <div class="aw-desc">Completed a structured PM certification (Udemy), complementing hands-on experience with formal product management frameworks.</div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="section section-alt" id="contact">
+  <div class="contact-grid">
+    <div>
+      <div class="sec-eye">Get in Touch</div>
+      <h2 class="contact-headline">Open to new<br><em>opportunities</em></h2>
+      <p class="contact-desc">I'm actively exploring my next role — ideally where I can keep building meaningful digital products, especially at the intersection of AI and user experience. Open to Product Manager, Product Owner, Senior PM, Head of Product, and other relevant roles across EdTech, FinTech, SaaS, or consumer products.</p>
+      <div style="margin-bottom:0;">
+        <div style="font-family:'JetBrains Mono',monospace;font-size:0.65rem;color:var(--muted);text-transform:uppercase;letter-spacing:0.15em;margin-bottom:0.75rem;">Roles I'm open to</div>
+        <div class="roles-row">
+          <span class="role-pill">Product Manager</span>
+          <span class="role-pill">Product Owner</span>
+          <span class="role-pill">Senior PM</span>
+          <span class="role-pill">Head of Product</span>
+          <span class="role-pill">Relevant Product Leadership Roles</span>
+        </div>
+      </div>
+    </div>
+    <div class="contact-items">
+      <a href="mailto:ankitaman1920@gmail.com" class="citem">
+        <span class="citem-icon">✉️</span>
+        <div><div class="citem-lbl">Email</div><div class="citem-val">ankitaman1920@gmail.com</div></div>
+      </a>
+      <a href="tel:+917047195913" class="citem">
+        <span class="citem-icon">📱</span>
+        <div><div class="citem-lbl">Phone</div><div class="citem-val">+91 70471 95913</div></div>
+      </a>
+      <a href="https://www.linkedin.com/in/ankit-aman-a5bb82143" target="_blank" class="citem">
+        <span class="citem-icon">💼</span>
+        <div><div class="citem-lbl">LinkedIn</div><div class="citem-val">linkedin.com/in/ankit-aman-a5bb
